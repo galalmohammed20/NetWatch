@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+netwatch-output/
+my-demo-report/
+report-*/
+*.pcap
+*.pcapng
+!examples/synthetic-demo.pcap
+build/
+dist/
+*.egg-info/
+!netwatch/web_assets/demo.pcap
+netwatch-report.html
+netwatch-report.json

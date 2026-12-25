@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="netwatch-token" content="__SESSION_TOKEN__">
+<title>NetWatch · Local network intelligence</title>
+<link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="/" aria-label="NetWatch home"><span class="logo">NW</span><span>NetWatch<small>TRAFFIC INTELLIGENCE</small></span></a>
+  <div class="nav-label">WORKSPACE</div>
+  <nav aria-label="Workspace">
+    <button class="nav active" data-view="overview" aria-current="page"><span>◉</span> Overview</button>
+    <button class="nav" data-view="traffic"><span>⇄</span> Network traffic</button>
+    <button class="nav" data-view="findings"><span>◇</span> Security indicators <b id="nav-count">0</b></button>
+    <button class="nav" data-view="exports"><span>↓</span> Export &amp; methodology</button>
+  </nav>
+  <div class="sidebar-bottom"><span class="status-dot"></span> Local &amp; offline<small>No cloud. No live scanning.<br>NetWatch v1.1.0</small></div>
+</aside>
+<main class="workspace">
+<header class="topbar"><div class="eyebrow">NETWORK ANALYSIS / <span id="crumb">OVERVIEW</span></div><div class="pill"><span class="status-dot"></span> OFFLINE MODE</div></header>
+<div class="intro"><div><p class="eyebrow accent">DEFENSIVE SECURITY WORKBENCH</p><h1 id="view-title">Capture overview</h1><p id="view-subtitle">Inspect packet metadata and prioritize what deserves a closer look.</p></div><button id="demo" class="secondary">Load demo capture</button></div>
+<section class="capture-panel panel" aria-labelledby="capture-title">
+ <div><p class="eyebrow accent">01 / INPUT</p><h2 id="capture-title">Analyze a capture</h2><p>Classic Ethernet PCAP · up to 64 MiB · 200,000 packets</p></div>
+ <form id="capture-form">
+  <label class="file-label">Choose a local .pcap file<input id="capture-file" type="file" accept=".pcap,application/octet-stream"></label>
+  <button type="submit" class="primary" id="analyze">Analyze capture <span>→</span></button>
+ </form>
+ <details><summary>Indicator thresholds</summary><div class="thresholds">
+  <label>Unanswered SYNs<input id="syn" type="number" min="1" max="200000" value="10" required></label>
+  <label>Distinct TCP ports<input id="ports" type="number" min="1" max="200000" value="8" required></label>
+  <label>DNS NXDOMAINs<input id="dns" type="number" min="1" max="200000" value="5" required></label>
+ </div></details>
+ <p id="status" role="status" aria-live="polite">Choose a capture or load the included synthetic example.</p>
+</section>
+<div id="empty" class="empty panel"><div class="empty-mark">◎</div><h2>Ready when you are</h2><p>Load the built-in synthetic capture to explore the dashboard, then analyze your own authorized capture.</p><button class="secondary" id="empty-demo">Try the synthetic demo</button></div>
+<div id="results" hidden>
+<section class="report-context"><span id="filename"></span><span id="scope" class="muted"></span></section>
+<div class="metrics" id="metrics"></div>
+<div id="overview" class="view">
+ <section class="warning" id="warning"></section>
+ <div class="grid-two"><section class="panel"><p class="eyebrow accent">TRAFFIC MIX</p><h2>Protocol distribution</h2><div id="protocol-chart"></div></section>
+ <section class="panel"><p class="eyebrow accent">PACKET TELEMETRY</p><h2>TCP &amp; DNS summary</h2><div id="summary"></div></section></div>
+ <section class="panel"><div class="section-head"><div><p class="eyebrow accent">REVIEW QUEUE</p><h2>Indicators at a glance</h2></div><button class="secondary" data-jump="findings">View details →</button></div><div id="preview"></div></section>
+</div>
+<div id="traffic" class="view" hidden>
+ <div class="grid-two"><section class="panel"><h2>Top source hosts</h2><div id="sources"></div></section><section class="panel"><h2>Top destination hosts</h2><div id="destinations"></div></section></div>
+ <section class="panel"><div class="section-head"><h2>Top directional flows</h2><label class="search-label">Filter results <input id="flow-search" type="search" placeholder="IP, port, protocol…"></label></div><div id="flows"></div><p class="muted">Search applies to listed top flows, not every packet.</p></section>
+</div>
+<div id="findings" class="view" hidden>
+ <section class="warning">Heuristics are investigation leads, not confirmed attacks. Validate with independent evidence.</section>
+ <section class="panel"><div class="section-head"><h2>Security indicators</h2><label class="search-label">Filter by type / host <input id="finding-search" type="search" placeholder="SYN, DNS, IP…"></label></div><div id="finding-list"></div></section>
+ <section class="panel"><h2>Applied thresholds</h2><div id="threshold-summary"></div></section>
+</div>
+<div id="exports" class="view" hidden>
+ <section class="panel"><p class="eyebrow accent">OFFLINE REPORTS</p><h2>Export this analysis</h2><p>Reports contain network metadata. Share only with authorized recipients.</p><div class="actions"><button class="primary" id="export-html">Download HTML</button><button class="secondary" id="export-json">Download JSON</button></div></section>
+ <section class="panel"><h2>Analysis boundaries</h2><ul id="limitations"></ul><p>Capture data is processed in a temporary local directory and deleted after analysis. The current report remains in this browser tab until you reload or close it.</p></section>
+</div>
+</div>
+<footer>NETWATCH / Educational defensive analysis <span>Use only captures you are authorized to inspect.</span></footer>
+</main>
+</body></html>

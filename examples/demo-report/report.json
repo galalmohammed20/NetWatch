@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "capture": "synthetic-demo.pcap",
+  "packet_count": 26,
+  "wire_bytes": 1574,
+  "duration_seconds": 25.0,
+  "truncated_or_malformed_packets": 1,
+  "protocols": {
+    "Malformed": 1,
+    "TCP": 13,
+    "UDP": 12
+  },
+  "top_sources": [
+    {
+      "address": "192.0.2.10",
+      "count": 15
+    },
+    {
+      "address": "203.0.113.53",
+      "count": 6
+    },
+    {
+      "address": "192.0.2.1",
+      "count": 3
+    },
+    {
+      "address": "198.51.100.20",
+      "count": 1
+    }
+  ],
+  "top_destinations": [
+    {
+      "address": "198.51.100.20",
+      "count": 12
+    },
+    {
+      "address": "203.0.113.53",
+      "count": 6
+    },
+    {
+      "address": "192.0.2.10",
+      "count": 5
+    },
+    {
+      "address": "192.0.2.1",
+      "count": 2
+    }
+  ],
+  "top_directional_flows": [
+    {
+      "source": "192.0.2.1",
+      "source_port": 12345,
+      "destination": "198.51.100.20",
+      "destination_port": 443,
+      "protocol": "TCP",
+      "count": 2
+    },
+    {
+      "source": "192.0.2.1",
+      "source_port": 50500,
+      "destination": "203.0.113.53",
+      "destination_port": 53,
+      "protocol": "UDP",
+      "count": 1
+    },
+    {
+      "source": "192.0.2.10",
+      "source_port": 40000,
+      "destination": "198.51.100.20",
+      "destination_port": 8000,
+      "protocol": "TCP",
+      "count": 1
+    },
+    {
+      "source": "192.0.2.10",
+      "source_port": 40001,
+      "destination": "198.51.100.20",
+      "destination_port": 8001,
+      "protocol": "TCP",
+      "count": 1
+    },
+    {
+      "source": "192.0.2.10",
+      "source_port": 40002,
+      "destination": "198.51.100.20",
+      "destination_port": 8002,
+      "protocol": "TCP",
+      "count": 1
+    },
+    {
+      "source": "192.0.2.10",
+      "source_port": 40003,
+      "destination": "198.51.100.20",
+      "destination_port": 8003,
+      "protocol": "TCP",
+      "count": 1
+    },
+    {
+      "source": "192.0.2.10",
+      "source_port": 40004,
+      "destination": "198.51.100.20",
+      "destination_port": 8004,
+      "protocol": "TCP",
+      "count": 1
+    },
+    {
+      "source": "192.0.2.10",
+      "source_port": 40005,
+      "destination": "198.51.100.20",
+      "destination_port": 8005,
+      "protocol": "TCP",
+      "count": 1
+    },
+    {
+      "source": "192.0.2.10",
+      "source_port": 40006,
+      "destination": "198.51.100.20",
+      "destination_port": 8006,
+      "protocol": "TCP",
+      "count": 1
+    },
+    {
+      "source": "192.0.2.10",
+      "source_port": 40007,
+      "destination": "198.51.100.20",
+      "destination_port": 8007,
+      "protocol": "TCP",
+      "count": 1
+    },
+    {
+      "source": "192.0.2.10",
+      "source_port": 40008,
+      "destination": "198.51.100.20",
+      "destination_port": 8008,
+      "protocol": "TCP",
+      "count": 1
+    },
+    {
+      "source": "192.0.2.10",
+      "source_port": 40009,
+      "destination": "198.51.100.20",
+      "destination_port": 8009,
+      "protocol": "TCP",
+      "count": 1
+    },
+    {
+      "source": "192.0.2.10",
+      "source_port": 52000,
+      "destination": "203.0.113.53",
+      "destination_port": 53,
+      "protocol": "UDP",
+      "count": 1
+    },
+    {
+      "source": "192.0.2.10",
+      "source_port": 52001,
+      "destination": "203.0.113.53",
+      "destination_port": 53,
+      "protocol": "UDP",
+      "count": 1
+    },
+    {
+      "source": "192.0.2.10",
+      "source_port": 52002,
+      "destination": "203.0.113.53",
+      "destination_port": 53,
+      "protocol": "UDP",
+      "count": 1
+    },
+    {
+      "source": "192.0.2.10",
+      "source_port": 52003,
+      "destination": "203.0.113.53",
+      "destination_port": 53,
+      "protocol": "UDP",
+      "count": 1
+    },
+    {
+      "source": "192.0.2.10",
+      "source_port": 52004,
+      "destination": "203.0.113.53",
+      "destination_port": 53,
+      "protocol": "UDP",
+      "count": 1
+    },
+    {
+      "source": "198.51.100.20",
+      "source_port": 443,
+      "destination": "192.0.2.1",
+      "destination_port": 12345,
+      "protocol": "TCP",
+      "count": 1
+    },
+    {
+      "source": "203.0.113.53",
+      "source_port": 53,
+      "destination": "192.0.2.1",
+      "destination_port": 50500,
+      "protocol": "UDP",
+      "count": 1
+    },
+    {
+      "source": "203.0.113.53",
+      "source_port": 53,
+      "destination": "192.0.2.10",
+      "destination_port": 52000,
+      "protocol": "UDP",
+      "count": 1
+    }
+  ],
+  "tcp": {
+    "syn_packets": 11,
+    "unanswered_syn_packets": 10
+  },
+  "dns_udp": {
+    "queries": 6,
+    "responses": 6,
+    "nxdomain_responses": 5
+  },
+  "thresholds": {
+    "unanswered_syns": 10,
+    "distinct_ports": 8,
+    "nxdomain_responses": 5
+  },
+  "indicators": [
+    {
+      "type": "unanswered_tcp_syns",
+      "source": "192.0.2.10",
+      "count": 10,
+      "detail": "TCP SYN packets without a matched SYN-ACK or reverse RST in this capture."
+    },
+    {
+      "type": "many_tcp_destination_ports",
+      "source": "192.0.2.10",
+      "destination": "198.51.100.20",
+      "count": 10,
+      "detail": "Distinct TCP SYN destination ports for one host pair."
+    },
+    {
+      "type": "dns_nxdomain_responses",
+      "source": "192.0.2.10",
+      "count": 5,
+      "detail": "Observed UDP DNS NXDOMAIN responses addressed to this client."
+    }
+  ],
+  "limitations": [
+    "Indicators are heuristics, not proof of an attack. Missing packets, retransmission, monitoring position, and legitimate activity can affect counts.",
+    "Classic Ethernet PCAP with IPv4 TCP, UDP, ICMP and ARP metadata only; IPv6, fragments, TCP DNS, encrypted payloads, and PCAPNG are not decoded.",
+    "DNS fixed headers only; no names, application payloads, credential extraction, active network operations, or live capture.",
+    "Counts describe the full capture, not a time-windowed rate. TCP matching is directional and does not reconstruct streams or sequence numbers."
+  ]
+}

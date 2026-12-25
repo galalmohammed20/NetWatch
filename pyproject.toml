@@ -1,0 +1,18 @@
+[project]
+name = "netwatch-offline"
+version = "1.1.0"
+description = "Offline defensive packet capture triage"
+requires-python = ">=3.10"
+dependencies = []
+[project.scripts]
+netwatch = "netwatch.__main__:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["netwatch*"]
+
+[tool.setuptools.package-data]
+netwatch = ["web_assets/*.html", "web_assets/*.css", "web_assets/*.js", "web_assets/*.pcap"]
