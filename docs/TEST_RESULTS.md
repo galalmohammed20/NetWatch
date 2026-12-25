@@ -1,18 +1,28 @@
-# Verification results
+# NetWatch v1.1.0 | Verification report
 
 **Date:** 2026-12-25  
-**Environment:** Linux, Python 3.12.16.  
-**Dataset:** local, synthetic PCAP constructed by examples/make_demo.py; no external hosts or real traffic.
+**Scope:** synthetic classic Ethernet PCAP; no live network or production capture.
 
-## Executed tests
+## Executed verification
 
-`python -m unittest discover -v`
+| Environment | Verification | Result |
+|---|---|---|
+| Linux, Python 3.12.16 | Python test suite (CLI, parsing, reporting, HTTP API and security checks) | 26 passed |
+| Windows, Python 3.14.0 | Python test suite | 26 passed in 0.951 s |
+| Windows browser | Local web server, synthetic demo, overview rendering | 26 packets, 3 indicators; visual confirmation |
+| Node.js 24.24.0 | JavaScript syntax and DOM-contract smoke test | Passed |
+| Linux | ZIP extraction and repeat tests; wheel build | Passed |
 
-**18 tests passed, 0 failures, 0 errors.** Includes unit and subprocess end-to-end CLI tests.
+To reproduce:
 
-## Executed entry-point demo
+```bash
+python -m unittest discover -v
+python -m netwatch.web
+```
 
-`python -m netwatch examples/synthetic-demo.pcap --output examples/demo-report`
+Open http://127.0.0.1:8765/ and load the demo capture.
+
+## Expected and observed demo results
 
 | Measurement | Expected | Observed |
 |---|---:|---:|
@@ -20,37 +30,23 @@
 | TCP | 13 | 13 |
 | UDP | 12 | 12 |
 | Malformed frame | 1 | 1 |
+| Wire bytes | 1,574 | 1,574 |
 | DNS queries/responses | 6/6 | 6/6 |
 | DNS NXDOMAIN responses | 5 | 5 |
-| TCP initial SYN packets | 11 | 11 |
-| Unmatched TCP SYN packets | 10 | 10 |
-| Heuristic indicators | 3 | 3 |
+| TCP initial SYNs | 11 | 11 |
+| Unmatched TCP SYNs | 10 | 10 |
+| Review indicators | 3 | 3 |
 
-The command exited successfully and created both HTML and JSON reports. All counts above were asserted in automated tests.
+## Coverage
 
-## Not tested
+- Classic PCAP format validation, timestamp resolution, byte order and record bounds.
+- TCP and UDP metadata, VLAN tags, fragments and malformed inputs.
+- CLI end-to-end operation, output escaping and output overwrite refusal.
+- HTTP route allowlist, loopback binding, origin/token/host restrictions, file upload, threshold changes, size checks and bad input.
+- JavaScript logic: demo rendering, navigation, filters, export content and failed-analysis retention.
 
-- Real production captures and live networks.
-- Windows or macOS execution on actual systems.
-- PCAPNG, IPv6 transport decoding, IP reassembly, TCP stream reassembly.
-- Exhaustive parser fuzzing, capture integrity/checksum validation, or operational detection accuracy.
-- Production security certification.
+## Remaining verification
 
-These results establish behavior on the described tests only.
-- Visual browser rendering: the local Chromium executable was unavailable; the HTML markup and escaping were tested, but no screenshot or viewport result is claimed.
-- GitHub-hosted CI: configuration provided but has not been executed.
-- Packaging: `python -m pip wheel --no-deps --no-build-isolation --no-index .` completed successfully using local build tooling.
+The Windows manual check confirmed local server startup and overview rendering with the bundled demo. Download behavior and every interactive control have not been tested end-to-end in an actual browser. There is no claim of production detection accuracy, exhaustive fuzz testing, macOS execution, or a completed GitHub-hosted CI run. Heuristic signals require independent review and are not evidence of compromise.
 
-
-## v1.1.0 local web dashboard
-
-**Linux / Python 3.12.16:** 26 Python unit and integration tests passed (18 existing + 8 web HTTP tests). These exercise loopback binding, routes, origin/token/host restrictions, demo and actual file upload, escaped names, invalid data, limits, and configurable thresholds.
-
-**Node.js:** JavaScript syntax check and DOM-contract smoke test passed (demo rendering logic, navigation, flow/indicator filters, file upload, export blob creation and failed-analysis retention).
-
-**Browser verification:** Attempted Chromium and cloud browser rendering, but the local Chromium executable was missing and the isolated browser could not connect to the local server. Actual layout, browser download handling, and Windows web execution still require confirmation. This is not a browser E2E test pass.
-
-**Previous v1.0.0 Windows confirmation:** GALAL ran the CLI using Python 3.14.0 and opened the generated report, confirming 26 packets and three indicators. This does not verify the new web interface.
-
-## Windows verification (2026-12-25)
-Python 3.14.0: 26 tests passed. Local browser dashboard displayed 26 packets and 3 indicators.
+[Return to project](../README.md)
