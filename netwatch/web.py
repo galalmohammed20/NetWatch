@@ -1,4 +1,4 @@
-"""Local-only web application; captures are temporary and never sent off-device."""
+﻿"""Local-only web application; captures are temporary and never sent off-device."""
 import argparse
 import hmac
 import json
@@ -86,7 +86,7 @@ class Handler(BaseHTTPRequestHandler):
         if path.path not in ("/api/analyze", "/api/demo"):
             return self.error(404, "Not found.")
         try:
-            fields = parse_qs(path.query, max_num_fields=3, strict_parsing=True)
+            fields = parse_qs(path.query, max_num_fields=3, strict_parsing=True) if path.query else {}
             if any(k not in ("syn", "ports", "dns") or len(v) != 1 for k, v in fields.items()):
                 raise ValueError("Invalid threshold parameters.")
             vals = [int(fields.get(k, [d])[0]) for k, d in (("syn", 10), ("ports", 8), ("dns", 5))]
@@ -135,7 +135,7 @@ def main(argv=None):
     parser.add_argument("--version", action="version", version=__version__)
     args = parser.parse_args(argv)
     if not 1 <= args.port <= 65535:
-        parser.error("Port must be 1–65535.")
+        parser.error("Port must be 1â€“65535.")
     try:
         with LocalServer(args.port) as server:
             print(f"NetWatch is running at {server.origin}/", flush=True)
@@ -151,3 +151,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
